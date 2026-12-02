@@ -122,15 +122,66 @@
       scrollbar-width: none;
     }
 
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* Animación de entrada de portada (off-main-thread, transform + opacity) */
+    @keyframes heroBgEnter {
+      from {
+        opacity: 0;
+        transform: scale(1.09);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heroFadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-bg-enter {
+      animation: heroBgEnter 700ms var(--ease-out) both;
+    }
+
+    .hero-enter {
+      animation: heroEnter 480ms var(--ease-out) var(--delay, 0ms) both;
+    }
+
     /* Animación de entrada al hacer scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+      transform: translateY(20px);
+      transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-enter,
+      .hero-enter {
+        animation: heroFadeOnly 200ms ease both;
+      }
+      .reveal {
+        transform: none;
+        transition: opacity 200ms ease;
+      }
     }
 
     /* Transiciones del Typeform */
@@ -237,7 +288,7 @@
       src="assets/fotos/portada-comunidad.jpg"
       onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0F3B6C/9BE0F0?text=Pascua+Joven+Mar+del+Plata';"
       alt="Comunidad de jóvenes reunidos al aire libre con guitarra en Pascua Joven Mar del Plata"
-      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      class="hero-bg-enter absolute inset-0 w-full h-full object-cover object-center"
     />
 
     <!-- Filtro duotono Azul Profundo (#0F3B6C al 82%) + degradado suave hacia abajo -->
@@ -252,13 +303,13 @@
 
     <div class="relative z-10 max-w-5xl mx-auto text-center text-white">
       <!-- Badge Edición 2027 -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold tracking-wide text-brand-aqua mb-6">
+      <div class="hero-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold tracking-wide text-brand-aqua mb-6" style="--delay: 0ms;">
         <span class="w-2 h-2 rounded-full bg-brand-aqua animate-pulse"></span>
         EDICIÓN 2027 · JUREC MAR DEL PLATA
       </div>
 
       <!-- Logo Oficial Vertical Centrado -->
-      <div class="flex flex-col items-center mb-6">
+      <div class="hero-enter flex flex-col items-center mb-6" style="--delay: 55ms;">
         <img
           src="assets/brand/logo-vertical-blanco-web.png"
           alt="Pascua Joven Mar del Plata"
@@ -268,14 +319,14 @@
       </div>
 
       <!-- Píldora blanca destacada (fiel al flyer oficial) -->
-      <div class="inline-block bg-white text-brand-ocean rounded-full px-6 sm:px-9 py-3 sm:py-3.5 shadow-xl shadow-brand-deep/25 max-w-2xl mx-auto mb-9">
+      <div class="hero-enter inline-block bg-white text-brand-ocean rounded-full px-6 sm:px-9 py-3 sm:py-3.5 shadow-xl shadow-brand-deep/25 max-w-2xl mx-auto mb-9" style="--delay: 110ms;">
         <p class="text-sm sm:text-base md:text-lg leading-snug">
           Te <strong class="font-extrabold">invitamos</strong> a vivir una <strong class="font-extrabold">Pascua</strong> diferente junto a <strong class="font-extrabold">Jesús</strong> y tus <strong class="font-extrabold">Amigos</strong>
         </p>
       </div>
 
       <!-- Barra de datos clave con separadores verticales finos -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-4 max-w-4xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 mb-9">
+      <div class="hero-enter grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-4 max-w-4xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 mb-9" style="--delay: 165ms;">
         <div class="lg:border-r lg:border-white/25 px-2">
           <span class="block text-[11px] uppercase tracking-widest text-brand-aqua font-semibold mb-1">Fecha</span>
           <p class="text-base sm:text-lg font-extrabold leading-tight">19, 20 y 21</p>
@@ -299,7 +350,7 @@
       </div>
 
       <!-- Cuenta regresiva en vivo hacia el 19 de Marzo de 2027 -->
-      <div class="mb-10" aria-label="Cuenta regresiva para Pascua Joven 2027">
+      <div class="hero-enter mb-10" style="--delay: 220ms;" aria-label="Cuenta regresiva para Pascua Joven 2027">
         <p class="text-xs uppercase tracking-[0.2em] text-brand-aqua font-semibold mb-3">Falta muy poco para encontrarnos</p>
         <div class="inline-flex items-center gap-2.5 sm:gap-4">
           <div class="w-16 sm:w-20 py-2.5 rounded-2xl bg-brand-deep/70 border border-white/20 backdrop-blur-md">
@@ -322,7 +373,7 @@
       </div>
 
       <!-- CTAs Principales -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="hero-enter flex flex-col sm:flex-row items-center justify-center gap-4" style="--delay: 275ms;">
         <a href="#inscripcion" class="w-full sm:w-auto bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold text-base sm:text-lg px-8 py-4 rounded-full shadow-2xl shadow-brand-deep/40 transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2">
           <span>Quiero preinscribirme ahora</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
