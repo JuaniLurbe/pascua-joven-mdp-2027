@@ -190,6 +190,7 @@
         <a href="#que-es" class="hover:text-brand-aqua transition-colors">Qué es</a>
         <a href="#testimonios" class="hover:text-brand-aqua transition-colors">Testimonios</a>
         <a href="#galeria" class="hover:text-brand-aqua transition-colors">Galería</a>
+        <a href="#playlist" class="hover:text-brand-aqua transition-colors">Playlist</a>
         <a href="#faq" class="hover:text-brand-aqua transition-colors">FAQ</a>
         <a href="#inscripcion" class="bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-bold px-5 py-2.5 rounded-full shadow-lg shadow-brand-deep/20 transition-all hover:-translate-y-0.5">
           Preinscribirme
@@ -213,6 +214,7 @@
         <a href="#que-es" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Qué es Pascua Joven</a>
         <a href="#testimonios" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Testimonios</a>
         <a href="#galeria" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Galería</a>
+        <a href="#playlist" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Playlist</a>
         <a href="#faq" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Preguntas Frecuentes</a>
         <a href="#inscripcion" class="mobile-nav-link mt-2 text-center bg-white text-brand-ocean font-bold py-3 px-5 rounded-full shadow-md">
           Quiero preinscribirme
@@ -492,6 +494,89 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
           </svg>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5.5. PLAYLIST DE PASCUA JOVEN (MÚSICA DEL ENCUENTRO)
+       ======================================================================== -->
+  <section id="playlist" class="mesh-brand noise-overlay py-20 sm:py-24 px-4 sm:px-6 text-white overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white text-brand-ocean font-bold text-xs uppercase tracking-widest mb-4">
+          Música del encuentro
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+          La Playlist de
+          <span class="font-script text-brand-aqua text-5xl sm:text-6xl font-bold">Pascua</span>
+        </h2>
+        <p class="text-white/85 mt-3 text-base">
+          Las canciones que suenan en el fogón, las guitarreadas y la oración. Elegí un tema para escucharlo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+        <!-- Tarjeta Reproductor / Embed Spotify -->
+        <div id="playlistPlayerCard" class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-brand-deep/30">
+          <!-- Contenedor dinámico (iframe de Spotify si se configura URL, o tarjeta interactiva) -->
+          <div id="playlistEmbedWrap" class="hidden w-full h-full min-h-[352px]"></div>
+
+          <div id="playlistCustomCard" class="flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <span id="plNowMoment" class="px-3.5 py-1 rounded-full bg-white text-brand-ocean font-extrabold text-xs uppercase tracking-wider">
+                  Guitarreada
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs text-brand-aqua font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-brand-aqua animate-pulse"></span>
+                  Cancionero 2027
+                </span>
+              </div>
+
+              <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center mb-5 shadow-lg">
+                <svg class="w-10 h-10 text-brand-aqua" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+                </svg>
+              </div>
+
+              <h3 id="plNowTitle" class="text-2xl sm:text-3xl font-extrabold leading-tight mb-1.5">
+                Alma Misionera
+              </h3>
+              <p id="plNowArtist" class="text-brand-aqua font-medium text-sm sm:text-base mb-6">
+                Cancionero Juvenil
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-white/15">
+              <a
+                id="plSpotifyBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold text-sm px-5 py-3.5 rounded-full shadow-lg transition-all inline-flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                <span>Escuchar en Spotify</span>
+              </a>
+              <a
+                id="plYoutubeBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-sm px-5 py-3 rounded-full transition-all inline-flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Buscar en YouTube</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de canciones -->
+        <div class="lg:col-span-7 bg-brand-deep/45 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-6">
+          <div id="playlistTrackList" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1266,6 +1351,92 @@
         if (e.key === 'ArrowLeft') navigateLightbox(-1);
       }
     });
+
+    /* ========================================================================
+       5.5. PLAYLIST DE PASCUA JOVEN
+       Si tenés el link oficial de tu playlist de Spotify, pegalo acá abajo
+       (ej: 'https://open.spotify.com/playlist/...') para embeber el reproductor.
+       ======================================================================== */
+    const SPOTIFY_PLAYLIST_URL = '';
+
+    const playlistTracks = [
+      { title: 'Alma Misionera', artist: 'Cancionero Juvenil', moment: 'Envío', duration: '3:42' },
+      { title: 'Canción del Espíritu', artist: 'Cantos de Pascua', moment: 'Oración', duration: '4:05' },
+      { title: 'Tan Cerca de Mí', artist: 'Tradicional', moment: 'Adoración', duration: '3:28' },
+      { title: 'Jesús Estoy Aquí', artist: 'Cantos de Encuentro', moment: 'Reflexión', duration: '3:54' },
+      { title: 'La Niña de Tus Ojos', artist: 'Jesús Adrián Romero', moment: 'Fogón', duration: '4:18' },
+      { title: 'Cristo Reina', artist: 'Athenas', moment: 'Celebración', duration: '4:12' },
+      { title: 'Mar Adentro', artist: 'Kairoi', moment: 'Comunidad', duration: '3:47' }
+    ];
+
+    const playlistTrackList = document.getElementById('playlistTrackList');
+    const playlistEmbedWrap = document.getElementById('playlistEmbedWrap');
+    const playlistCustomCard = document.getElementById('playlistCustomCard');
+    let activeTrackIdx = 0;
+
+    function initPlaylist() {
+      if (SPOTIFY_PLAYLIST_URL) {
+        const match = SPOTIFY_PLAYLIST_URL.match(/playlist\/([a-zA-Z0-9]+)/);
+        if (match) {
+          playlistCustomCard.classList.add('hidden');
+          playlistEmbedWrap.classList.remove('hidden');
+          playlistEmbedWrap.innerHTML = `<iframe style="border-radius:16px" src="https://open.spotify.com/embed/playlist/${match[1]}?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        }
+      }
+      renderPlaylist();
+    }
+
+    function selectTrack(idx) {
+      activeTrackIdx = idx;
+      renderPlaylist();
+    }
+
+    function renderPlaylist() {
+      const current = playlistTracks[activeTrackIdx];
+      document.getElementById('plNowMoment').textContent = current.moment;
+      document.getElementById('plNowTitle').textContent = current.title;
+      document.getElementById('plNowArtist').textContent = current.artist;
+
+      const query = encodeURIComponent(`${current.title} ${current.artist}`);
+      document.getElementById('plSpotifyBtn').href = `https://open.spotify.com/search/${query}`;
+      document.getElementById('plYoutubeBtn').href = `https://www.youtube.com/results?search_query=${query}`;
+
+      playlistTrackList.innerHTML = playlistTracks
+        .map((track, idx) => {
+          const isActive = idx === activeTrackIdx;
+          return `
+            <button
+              type="button"
+              onclick="selectTrack(${idx})"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-left transition-all ${
+                isActive
+                  ? 'bg-white text-brand-deep shadow-lg'
+                  : 'bg-white/5 hover:bg-white/15 text-white'
+              }"
+            >
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                  isActive ? 'bg-brand-ocean text-white' : 'bg-white/15 text-brand-aqua'
+                }">
+                  ${isActive ? '▶' : idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <p class="font-bold text-sm sm:text-base truncate">${escapeHtml(track.title)}</p>
+                  <p class="text-xs truncate ${isActive ? 'text-brand-ocean font-medium' : 'text-white/70'}">
+                    ${escapeHtml(track.artist)} · ${escapeHtml(track.moment)}
+                  </p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold tabular-nums shrink-0 ${isActive ? 'text-brand-ocean' : 'text-brand-aqua'}">
+                ${escapeHtml(track.duration)}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    initPlaylist();
 
     /* ========================================================================
        6. ACORDEÓN FAQ
