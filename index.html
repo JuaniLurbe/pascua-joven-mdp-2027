@@ -128,7 +128,7 @@
     }
 
     /* ==========================================================================
-       INTRO DE CARGA: TRAZO DEL ISOTIPO + FUSIÓN CON LOGO OFICIAL + INSERCIÓN
+       INTRO DE CARGA: REVELADO DEL LOGO REAL (CLIP-PATH) + INSERCIÓN EN PORTADA
        ========================================================================== */
     #introSplash {
       transition: opacity 520ms var(--ease-out);
@@ -138,50 +138,39 @@
       pointer-events: none;
     }
 
-    @keyframes drawStroke {
-      from { stroke-dashoffset: 104; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    @keyframes introSvgFadeOut {
-      from { opacity: 1; transform: scale(1); }
-      to { opacity: 0; transform: scale(0.96); }
-    }
-
-    @keyframes introLogoReveal {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes introLogoWipe {
+      from {
+        opacity: 0.25;
+        clip-path: inset(0 100% 0 0);
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        clip-path: inset(0 0% 0 0);
+        transform: scale(1);
+      }
     }
 
     @keyframes introGlowPulse {
       from { opacity: 0; transform: scale(0.88); }
-      to { opacity: 0.45; transform: scale(1); }
-    }
-
-    .intro-path {
-      stroke-dasharray: 104;
-      stroke-dashoffset: 104;
-      animation: drawStroke var(--d, 500ms) var(--ease-out) var(--t, 0ms) forwards;
-    }
-
-    #introSvg {
-      animation: introSvgFadeOut 360ms var(--ease-out) 1050ms forwards;
+      to { opacity: 0.42; transform: scale(1); }
     }
 
     #introGlow {
       opacity: 0;
-      animation: introGlowPulse 550ms var(--ease-out) 980ms forwards;
+      animation: introGlowPulse 700ms var(--ease-out) 220ms forwards;
     }
 
     #introLogo {
       opacity: 0;
-      animation: introLogoReveal 460ms var(--ease-out) 1050ms forwards;
-      will-change: transform, opacity;
+      animation: introLogoWipe 1050ms var(--ease-out) 120ms forwards;
+      will-change: transform, opacity, clip-path;
     }
 
     #introLogo.intro-flying {
       animation: none;
       opacity: 1;
+      clip-path: inset(0 0% 0 0);
       transition: transform 560ms var(--ease-in-out), opacity 420ms var(--ease-out);
     }
 
@@ -295,25 +284,14 @@
 <body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden selection:bg-brand-aqua selection:text-brand-deep">
 
   <!-- ========================================================================
-       0. INTRO CINEMATOGRÁFICA DE CARGA (TRAZO DE OLA Y CRUZ → PORTADA)
+       0. INTRO CINEMATOGRÁFICA DE CARGA (LOGO REAL → PORTADA)
        ======================================================================== -->
   <div id="introSplash" class="fixed inset-0 z-[100] bg-[#0F3B6C] noise-overlay flex flex-col items-center justify-center px-6 cursor-pointer select-none" aria-hidden="true">
-    <div class="relative flex items-center justify-center w-64 sm:w-72 md:w-80 aspect-[672/617]">
+    <div class="relative flex items-center justify-center">
       <!-- Destello suave Aqua Costero -->
-      <div id="introGlow" class="absolute -inset-8 rounded-full bg-brand-aqua/40 blur-3xl pointer-events-none"></div>
+      <div id="introGlow" class="absolute -inset-10 rounded-full bg-brand-aqua/40 blur-3xl pointer-events-none"></div>
 
-      <!-- Isotipo SVG trazándose paso a paso (ola → curva envolvente → cruz) -->
-      <svg id="introSvg" class="absolute inset-0 w-44 sm:w-52 h-auto m-auto text-white logo-drop-shadow" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 1. Ola marina (nace de izquierda a derecha) -->
-        <path pathLength="100" class="intro-path" style="--d: 520ms; --t: 100ms;" d="M14 92C28 96 42 74 58 74C71 74 74 84 65 88C58 91 53 84 60 80" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-        <!-- 2. Curva envolvente -->
-        <path pathLength="100" class="intro-path" style="--d: 480ms; --t: 400ms;" d="M65 95C82 96 97 86 96 68C95 42 68 23 48 25C36 26 36 39 46 42" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" />
-        <!-- 3. Cruz superior (vertical + horizontal) -->
-        <path pathLength="100" class="intro-path" style="--d: 260ms; --t: 720ms;" d="M52 10C51.5 22 52.5 37 53 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-        <path pathLength="100" class="intro-path" style="--d: 240ms; --t: 880ms;" d="M36 28C46 26.5 60 26.5 72 29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
-      </svg>
-
-      <!-- Logo oficial real que hace crossfade y luego se inserta en el Hero -->
+      <!-- Logo oficial real sin deformaciones (mismo tamaño exacto que en la portada) -->
       <img
         id="introLogo"
         src="assets/brand/logo-vertical-blanco-web.png"
@@ -1247,7 +1225,7 @@
         }, immediate ? 260 : 580);
       }
 
-      const autoTimer = setTimeout(() => finishIntro(false), 1620);
+      const autoTimer = setTimeout(() => finishIntro(false), 1450);
 
       splash.addEventListener('click', () => {
         clearTimeout(autoTimer);
