@@ -124,9 +124,68 @@
 
     :root {
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
-    /* Animación de entrada de portada (off-main-thread, transform + opacity) */
+    /* ==========================================================================
+       INTRO DE CARGA: TRAZO DEL ISOTIPO + FUSIÓN CON LOGO OFICIAL + INSERCIÓN
+       ========================================================================== */
+    #introSplash {
+      transition: opacity 520ms var(--ease-out);
+    }
+    #introSplash.intro-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes drawStroke {
+      from { stroke-dashoffset: 104; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes introSvgFadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.96); }
+    }
+
+    @keyframes introLogoReveal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes introGlowPulse {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 0.45; transform: scale(1); }
+    }
+
+    .intro-path {
+      stroke-dasharray: 104;
+      stroke-dashoffset: 104;
+      animation: drawStroke var(--d, 500ms) var(--ease-out) var(--t, 0ms) forwards;
+    }
+
+    #introSvg {
+      animation: introSvgFadeOut 360ms var(--ease-out) 1050ms forwards;
+    }
+
+    #introGlow {
+      opacity: 0;
+      animation: introGlowPulse 550ms var(--ease-out) 980ms forwards;
+    }
+
+    #introLogo {
+      opacity: 0;
+      animation: introLogoReveal 460ms var(--ease-out) 1050ms forwards;
+      will-change: transform, opacity;
+    }
+
+    #introLogo.intro-flying {
+      animation: none;
+      opacity: 1;
+      transition: transform 560ms var(--ease-in-out), opacity 420ms var(--ease-out);
+    }
+
+    /* Animación de entrada de portada (se dispara al cerrar la intro) */
     @keyframes heroBgEnter {
       from {
         opacity: 0;
@@ -154,11 +213,16 @@
       to { opacity: 1; }
     }
 
-    .hero-bg-enter {
+    .hero-bg-enter,
+    .hero-enter {
+      opacity: 0;
+    }
+
+    body.hero-ready .hero-bg-enter {
       animation: heroBgEnter 700ms var(--ease-out) both;
     }
 
-    .hero-enter {
+    body.hero-ready .hero-enter {
       animation: heroEnter 480ms var(--ease-out) var(--delay, 0ms) both;
     }
 
@@ -174,8 +238,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-bg-enter,
-      .hero-enter {
+      #introSplash {
+        display: none !important;
+      }
+      body.hero-ready .hero-bg-enter,
+      body.hero-ready .hero-enter {
         animation: heroFadeOnly 200ms ease both;
       }
       .reveal {
@@ -226,6 +293,39 @@
   </style>
 </head>
 <body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden selection:bg-brand-aqua selection:text-brand-deep">
+
+  <!-- ========================================================================
+       0. INTRO CINEMATOGRÁFICA DE CARGA (TRAZO DE OLA Y CRUZ → PORTADA)
+       ======================================================================== -->
+  <div id="introSplash" class="fixed inset-0 z-[100] bg-[#0F3B6C] noise-overlay flex flex-col items-center justify-center px-6 cursor-pointer select-none" aria-hidden="true">
+    <div class="relative flex items-center justify-center w-64 sm:w-72 md:w-80 aspect-[672/617]">
+      <!-- Destello suave Aqua Costero -->
+      <div id="introGlow" class="absolute -inset-8 rounded-full bg-brand-aqua/40 blur-3xl pointer-events-none"></div>
+
+      <!-- Isotipo SVG trazándose paso a paso (ola → curva envolvente → cruz) -->
+      <svg id="introSvg" class="absolute inset-0 w-44 sm:w-52 h-auto m-auto text-white logo-drop-shadow" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 1. Ola marina (nace de izquierda a derecha) -->
+        <path pathLength="100" class="intro-path" style="--d: 520ms; --t: 100ms;" d="M14 92C28 96 42 74 58 74C71 74 74 84 65 88C58 91 53 84 60 80" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- 2. Curva envolvente -->
+        <path pathLength="100" class="intro-path" style="--d: 480ms; --t: 400ms;" d="M65 95C82 96 97 86 96 68C95 42 68 23 48 25C36 26 36 39 46 42" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" />
+        <!-- 3. Cruz superior (vertical + horizontal) -->
+        <path pathLength="100" class="intro-path" style="--d: 260ms; --t: 720ms;" d="M52 10C51.5 22 52.5 37 53 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        <path pathLength="100" class="intro-path" style="--d: 240ms; --t: 880ms;" d="M36 28C46 26.5 60 26.5 72 29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+      </svg>
+
+      <!-- Logo oficial real que hace crossfade y luego se inserta en el Hero -->
+      <img
+        id="introLogo"
+        src="assets/brand/logo-vertical-blanco-web.png"
+        alt="Pascua Joven Mar del Plata"
+        class="relative z-10 w-60 sm:w-72 md:w-80 h-auto logo-drop-shadow"
+      />
+    </div>
+
+    <span class="mt-8 text-[11px] uppercase tracking-[0.22em] text-brand-aqua/75 font-semibold">
+      Tocá para ingresar
+    </span>
+  </div>
 
   <!-- ========================================================================
        1. NAVBAR FLOTANTE MINIMALISTA (GLASSMORPHISM AL SCROLL)
@@ -311,6 +411,7 @@
       <!-- Logo Oficial Vertical Centrado -->
       <div class="hero-enter flex flex-col items-center mb-6" style="--delay: 55ms;">
         <img
+          id="heroLogo"
           src="assets/brand/logo-vertical-blanco-web.png"
           alt="Pascua Joven Mar del Plata"
           class="w-60 sm:w-72 md:w-80 h-auto logo-drop-shadow select-none"
@@ -1100,6 +1201,66 @@
       history.scrollRestoration = 'manual';
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+
+    /* ========================================================================
+       0. CONTROLADOR DE INTRO CINEMATOGRÁFICA (TRAZO + FLIP HACIA LA PORTADA)
+       ======================================================================== */
+    (function runIntroSplash() {
+      const splash = document.getElementById('introSplash');
+      const introLogo = document.getElementById('introLogo');
+      const heroLogo = document.getElementById('heroLogo');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!splash || prefersReduced) {
+        if (splash) splash.remove();
+        document.body.classList.add('hero-ready');
+        return;
+      }
+
+      let finished = false;
+      document.body.style.overflow = 'hidden';
+
+      function finishIntro(immediate) {
+        if (finished) return;
+        finished = true;
+
+        if (!immediate && introLogo && heroLogo) {
+          const from = introLogo.getBoundingClientRect();
+          const to = heroLogo.getBoundingClientRect();
+          if (from.width > 0 && to.width > 0) {
+            const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+            const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+            const scale = to.width / from.width;
+            introLogo.classList.add('intro-flying');
+            requestAnimationFrame(() => {
+              introLogo.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+            });
+          }
+        }
+
+        document.body.classList.add('hero-ready');
+        splash.classList.add('intro-fading');
+        document.body.style.overflow = '';
+
+        setTimeout(() => {
+          splash.remove();
+        }, immediate ? 260 : 580);
+      }
+
+      const autoTimer = setTimeout(() => finishIntro(false), 1620);
+
+      splash.addEventListener('click', () => {
+        clearTimeout(autoTimer);
+        finishIntro(true);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !finished) {
+          clearTimeout(autoTimer);
+          finishIntro(true);
+        }
+      }, { once: true });
+    })();
 
     /* ========================================================================
        CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT WEBHOOK)
