@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pascua Joven Mar del Plata 2027 | JUREC</title>
+  <meta name="description" content="Descubrí una experiencia única: Amigos, Fe y Jesús. 19, 20 y 21 de Marzo de 2027 en la Parroquia San Antonio de Padua, Mar del Plata. Preinscripción abierta para 5to y 6to año." />
+
+  <!-- Google Fonts: Fallbacks fieles a Brightwall (Caveat) y Gilroy (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              deep: '#0F3B6C',
+              ocean: '#1C6BA0',
+              sky: '#38A3D1',
+              aqua: '#9BE0F0',
+              mist: '#F4FAFD',
+            }
+          },
+          fontFamily: {
+            script: ['Brightwall', 'Caveat', 'cursive'],
+            sans: ['Gilroy', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       TIPOGRAFÍAS OFICIALES (@font-face listas para alojar archivos locales)
+       Si subís los archivos .woff2 a tu servidor, se cargarán automáticamente.
+       Mientras tanto, aplican Caveat (Brightwall) y Plus Jakarta Sans (Gilroy).
+       ========================================================================== */
+    @font-face {
+      font-family: 'Brightwall';
+      src: local('Brightwall'), url('./fonts/Brightwall.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gilroy';
+      src: local('Gilroy Regular'), url('./fonts/Gilroy-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gilroy';
+      src: local('Gilroy Bold'), url('./fonts/Gilroy-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       RECURSOS VISUALES DE MARCA: MESH GRADIENTS & RUIDO SUTIL
+       ========================================================================== */
+    .mesh-brand {
+      background-color: #0F3B6C;
+      background-image:
+        radial-gradient(at 12% 10%, #0F3B6C 0px, transparent 55%),
+        radial-gradient(at 88% 18%, #1C6BA0 0px, transparent 50%),
+        radial-gradient(at 78% 85%, #38A3D1 0px, transparent 55%),
+        radial-gradient(at 18% 90%, #9BE0F0 0px, transparent 58%);
+      position: relative;
+    }
+
+    .mesh-brand-soft {
+      background-color: #1C6BA0;
+      background-image:
+        radial-gradient(at 0% 0%, #0F3B6C 0px, transparent 55%),
+        radial-gradient(at 100% 15%, #38A3D1 0px, transparent 52%),
+        radial-gradient(at 60% 100%, #9BE0F0 0px, transparent 60%),
+        radial-gradient(at 10% 85%, #1C6BA0 0px, transparent 55%);
+      position: relative;
+    }
+
+    /* Capa de grano fino (SVG Noise al 4%) */
+    .noise-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .noise-overlay > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sombra suave recomendada en manual para texto/logo blanco */
+    .brand-shadow {
+      text-shadow: 0 4px 16px rgba(15, 59, 108, 0.35);
+    }
+
+    .logo-drop-shadow {
+      filter: drop-shadow(0 4px 10px rgba(15, 59, 108, 0.32));
+    }
+
+    /* Ocultar scrollbar en carrusel de Reels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transiciones del Typeform */
+    .tf-step {
+      display: none;
+      animation: tfFadeIn 0.35s ease-out forwards;
+    }
+    .tf-step.active {
+      display: block;
+    }
+    @keyframes tfFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Acordeón FAQ suave */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden selection:bg-brand-aqua selection:text-brand-deep">
+
+  <!-- ========================================================================
+       1. NAVBAR FLOTANTE MINIMALISTA (GLASSMORPHISM AL SCROLL)
+       ======================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <!-- Logo Oficial -->
+      <a href="#inicio" class="flex items-center group" aria-label="Inicio Pascua Joven Mar del Plata">
+        <img
+          src="assets/brand/logo-vertical-blanco-web.png"
+          alt="Pascua Joven Mar del Plata"
+          class="h-12 sm:h-14 w-auto logo-drop-shadow transition-transform duration-300 group-hover:scale-105"
+        />
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-white/90" aria-label="Navegación principal">
+        <a href="#que-es" class="hover:text-brand-aqua transition-colors">Qué es</a>
+        <a href="#testimonios" class="hover:text-brand-aqua transition-colors">Testimonios</a>
+        <a href="#galeria" class="hover:text-brand-aqua transition-colors">Galería</a>
+        <a href="#faq" class="hover:text-brand-aqua transition-colors">FAQ</a>
+        <a href="#inscripcion" class="bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-bold px-5 py-2.5 rounded-full shadow-lg shadow-brand-deep/20 transition-all hover:-translate-y-0.5">
+          Preinscribirme
+        </a>
+      </nav>
+
+      <!-- Botón Menú Mobile -->
+      <button id="mobileMenuBtn" type="button" class="md:hidden text-white p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20" aria-label="Abrir menú" aria-expanded="false">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú Desplegable Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden mt-3 mx-4 rounded-3xl bg-brand-deep/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl">
+      <nav class="flex flex-col gap-3 text-white font-medium text-base">
+        <a href="#que-es" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Qué es Pascua Joven</a>
+        <a href="#testimonios" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Testimonios</a>
+        <a href="#galeria" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Galería</a>
+        <a href="#faq" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-white/10">Preguntas Frecuentes</a>
+        <a href="#inscripcion" class="mobile-nav-link mt-2 text-center bg-white text-brand-ocean font-bold py-3 px-5 rounded-full shadow-md">
+          Quiero preinscribirme
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO (PRIMER IMPACTO)
+       ======================================================================== -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
+    <!-- Foto grupal juvenil al aire libre (Asset real de Pascua Joven MdP) -->
+    <img
+      src="assets/fotos/portada-comunidad.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0F3B6C/9BE0F0?text=Pascua+Joven+Mar+del+Plata';"
+      alt="Comunidad de jóvenes reunidos al aire libre con guitarra en Pascua Joven Mar del Plata"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+
+    <!-- Filtro duotono Azul Profundo (#0F3B6C al 82%) + degradado suave hacia abajo -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0F3B6C]/85 via-[#0F3B6C]/80 to-[#1C6BA0]/92"></div>
+    <!-- Textura de ruido sutil -->
+    <div class="absolute inset-0 noise-overlay pointer-events-none"></div>
+
+    <!-- Ornamento SVG sutil dibujado a mano (corazón arriba a la derecha) -->
+    <svg class="hidden lg:block absolute top-28 right-16 w-16 h-16 text-white/30 pointer-events-none" viewBox="0 0 80 80" fill="none">
+      <path d="M40 62C36 56 14 42 15 26C16 15 28 12 36 21C38 23 39 26 40 28C41 25 44 21 48 18C57 12 68 19 65 31C62 44 45 55 40 62Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center text-white">
+      <!-- Badge Edición 2027 -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold tracking-wide text-brand-aqua mb-6">
+        <span class="w-2 h-2 rounded-full bg-brand-aqua animate-pulse"></span>
+        EDICIÓN 2027 · JUREC MAR DEL PLATA
+      </div>
+
+      <!-- Logo Oficial Vertical Centrado -->
+      <div class="flex flex-col items-center mb-6">
+        <img
+          src="assets/brand/logo-vertical-blanco-web.png"
+          alt="Pascua Joven Mar del Plata"
+          class="w-60 sm:w-72 md:w-80 h-auto logo-drop-shadow select-none"
+        />
+        <h1 class="sr-only">Pascua Joven Mar del Plata</h1>
+      </div>
+
+      <!-- Píldora blanca destacada (fiel al flyer oficial) -->
+      <div class="inline-block bg-white text-brand-ocean rounded-full px-6 sm:px-9 py-3 sm:py-3.5 shadow-xl shadow-brand-deep/25 max-w-2xl mx-auto mb-9">
+        <p class="text-sm sm:text-base md:text-lg leading-snug">
+          Te <strong class="font-extrabold">invitamos</strong> a vivir una <strong class="font-extrabold">Pascua</strong> diferente junto a <strong class="font-extrabold">Jesús</strong> y tus <strong class="font-extrabold">Amigos</strong>
+        </p>
+      </div>
+
+      <!-- Barra de datos clave con separadores verticales finos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-4 max-w-4xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 mb-9">
+        <div class="lg:border-r lg:border-white/25 px-2">
+          <span class="block text-[11px] uppercase tracking-widest text-brand-aqua font-semibold mb-1">Fecha</span>
+          <p class="text-base sm:text-lg font-extrabold leading-tight">19, 20 y 21</p>
+          <p class="text-xs sm:text-sm text-white/85">de Marzo 2027</p>
+        </div>
+        <div class="lg:border-r lg:border-white/25 px-2">
+          <span class="block text-[11px] uppercase tracking-widest text-brand-aqua font-semibold mb-1">Destinatarios</span>
+          <p class="text-base sm:text-lg font-extrabold leading-tight">5to y 6to Año</p>
+          <p class="text-xs sm:text-sm text-white/85">Nivel Secundario</p>
+        </div>
+        <div class="lg:border-r lg:border-white/25 px-2">
+          <span class="block text-[11px] uppercase tracking-widest text-brand-aqua font-semibold mb-1">Sede</span>
+          <p class="text-base sm:text-lg font-extrabold leading-tight">San Antonio</p>
+          <p class="text-xs sm:text-sm text-white/85">de Padua, MdP</p>
+        </div>
+        <div class="px-2">
+          <span class="block text-[11px] uppercase tracking-widest text-brand-aqua font-semibold mb-1">Estado</span>
+          <p class="text-base sm:text-lg font-extrabold leading-tight text-brand-aqua">Preinscripción</p>
+          <p class="text-xs sm:text-sm text-white/95 font-semibold">Abierta ahora</p>
+        </div>
+      </div>
+
+      <!-- Cuenta regresiva en vivo hacia el 19 de Marzo de 2027 -->
+      <div class="mb-10" aria-label="Cuenta regresiva para Pascua Joven 2027">
+        <p class="text-xs uppercase tracking-[0.2em] text-brand-aqua font-semibold mb-3">Falta muy poco para encontrarnos</p>
+        <div class="inline-flex items-center gap-2.5 sm:gap-4">
+          <div class="w-16 sm:w-20 py-2.5 rounded-2xl bg-brand-deep/70 border border-white/20 backdrop-blur-md">
+            <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold tabular-nums">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-brand-aqua">Días</span>
+          </div>
+          <div class="w-16 sm:w-20 py-2.5 rounded-2xl bg-brand-deep/70 border border-white/20 backdrop-blur-md">
+            <span id="cd-hours" class="block text-2xl sm:text-3xl font-extrabold tabular-nums">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-brand-aqua">Horas</span>
+          </div>
+          <div class="w-16 sm:w-20 py-2.5 rounded-2xl bg-brand-deep/70 border border-white/20 backdrop-blur-md">
+            <span id="cd-mins" class="block text-2xl sm:text-3xl font-extrabold tabular-nums">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-brand-aqua">Min</span>
+          </div>
+          <div class="w-16 sm:w-20 py-2.5 rounded-2xl bg-brand-deep/70 border border-white/20 backdrop-blur-md">
+            <span id="cd-secs" class="block text-2xl sm:text-3xl font-extrabold tabular-nums">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-wider text-brand-aqua">Seg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTAs Principales -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#inscripcion" class="w-full sm:w-auto bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold text-base sm:text-lg px-8 py-4 rounded-full shadow-2xl shadow-brand-deep/40 transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2">
+          <span>Quiero preinscribirme ahora</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+        <a href="#testimonios" class="w-full sm:w-auto bg-white/15 hover:bg-white/25 text-white border border-white/35 backdrop-blur-md font-bold text-base sm:text-lg px-8 py-4 rounded-full transition-all inline-flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Ver testimonios</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. SECCIÓN "QUÉ ES PASCUA JOVEN" (PRIMERA VEZ & TRANQUILIDAD DE PADRES)
+       ======================================================================== -->
+  <section id="que-es" class="bg-brand-mist py-20 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white text-brand-ocean font-bold text-xs uppercase tracking-widest shadow-sm border border-brand-sky/20 mb-4">
+          Para vos y para tu familia
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-deep leading-tight">
+          Tres días para frenar y vivir la fe con
+          <span class="font-script text-brand-sky text-5xl sm:text-6xl font-bold block sm:inline">Amigos</span>
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Pascua Joven es un encuentro pensado para estudiantes de <strong>5to y 6to año</strong> que buscan un espacio real para compartir, hacer nuevos amigos, y descubrir a Jesús de una manera cercana.
+        </p>
+      </div>
+
+      <!-- 4 Cards con íconos SVG -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <!-- Card 1 -->
+        <article class="reveal bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl hover:shadow-brand-deep/5 border border-brand-sky/15 transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mist text-brand-ocean flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-deep mb-2">Comunidad y Amigos</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Conocés chicos y chicas de distintos colegios de Mar del Plata. Aunque vengas solo, desde el primer minuto te sumás a un grupo.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="reveal bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl hover:shadow-brand-deep/5 border border-brand-sky/15 transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mist text-brand-ocean flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-12h12" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-deep mb-2">Espiritualidad Joven</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Momentos de reflexión, oración y celebración pensados en tu idioma, para conectarte con Jesús sin estructuras rígidas.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="reveal bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl hover:shadow-brand-deep/5 border border-brand-sky/15 transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mist text-brand-ocean flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-deep mb-2">Dinámicas y Música</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Fogón, guitarreadas, juegos en equipo, talleres creativos y espacios distendidos para disfrutar todo el fin de semana.
+          </p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="reveal bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl hover:shadow-brand-deep/5 border border-brand-sky/15 transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mist text-brand-ocean flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-brand-deep mb-2">Acompañamiento Seguro</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Organizado por <strong>JUREC Mar del Plata</strong> con un equipo de docentes, animadores capacitados y sacerdotes de la diócesis.
+          </p>
+        </article>
+      </div>
+
+      <!-- Nota especial para Padres y Familias -->
+      <div class="reveal bg-white rounded-3xl p-6 sm:p-8 border-l-4 border-brand-ocean shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h4 class="text-lg font-extrabold text-brand-deep flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-sky"></span>
+            Información para padres y familias
+          </h4>
+          <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-3xl">
+            El encuentro se realiza en la <strong>Parroquia San Antonio de Padua</strong> (Mar del Plata) bajo coordinación permanente de adultos responsables de JUREC. Al completar la preinscripción solicitamos el contacto de un adulto para enviar autorizaciones, cronograma detallado y canal directo ante cualquier consulta.
+          </p>
+        </div>
+        <a href="#faq" class="shrink-0 text-sm font-bold text-brand-ocean hover:text-brand-deep bg-brand-mist px-5 py-3 rounded-full border border-brand-sky/30 transition-colors">
+          Ver preguntas frecuentes →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. TESTIMONIOS EN VIDEO VERTICAL (FORMATO 9:16 REELS / STORIES)
+       ======================================================================== -->
+  <section id="testimonios" class="mesh-brand noise-overlay py-20 sm:py-24 px-4 sm:px-6 text-white overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="inline-block px-4 py-1.5 rounded-full bg-white text-brand-ocean font-bold text-xs uppercase tracking-widest mb-4">
+            Voces reales · Formato Reels
+          </span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+            Lo que dicen quienes ya lo
+            <span class="font-script text-brand-aqua text-5xl sm:text-6xl font-bold">Vivieron</span>
+          </h2>
+        </div>
+
+        <!-- Botones Prev / Next Desktop -->
+        <div class="hidden md:flex items-center gap-3">
+          <button id="reelPrev" type="button" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white text-white hover:text-brand-deep border border-white/25 flex items-center justify-center transition-all" aria-label="Testimonio anterior">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="reelNext" type="button" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white text-white hover:text-brand-deep border border-white/25 flex items-center justify-center transition-all" aria-label="Siguiente testimonio">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carrusel horizontal deslizable (9:16) renderizado dinámicamente con los 7 videos reales -->
+      <div id="reelsTrack" class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
+
+      <p class="text-center md:hidden text-xs text-brand-aqua/90 mt-2">Deslizá hacia los costados para ver más testimonios →</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. GALERÍA DE FOTOS (EDICIONES ANTERIORES + LIGHTBOX)
+       ======================================================================== -->
+  <section id="galeria" class="bg-white py-20 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-brand-mist text-brand-ocean font-bold text-xs uppercase tracking-widest mb-4">
+          Ediciones anteriores
+        </span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-deep">
+          Postales de nuestra
+          <span class="font-script text-brand-sky text-5xl sm:text-6xl font-bold">Comunidad</span>
+        </h2>
+        <p class="text-slate-600 mt-3 text-base">Tocá cualquier foto para verla en pantalla completa.</p>
+      </div>
+
+      <!-- Grilla Bento / Biblioteca de imágenes (renderizada dinámicamente con las 30 fotos reales) -->
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 auto-rows-[165px] sm:auto-rows-[215px]"></div>
+
+      <!-- Botón Píldora para expandir / contraer la biblioteca completa -->
+      <div class="mt-10 text-center reveal">
+        <button
+          id="galleryToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 bg-brand-mist hover:bg-brand-aqua/40 text-brand-ocean font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-full border border-brand-sky/30 shadow-sm transition-all hover:-translate-y-0.5"
+        >
+          <span id="galleryToggleLabel">Ver toda la biblioteca (30 fotos)</span>
+          <svg id="galleryToggleIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. PREGUNTAS FRECUENTES (FAQ)
+       ======================================================================== -->
+  <section id="faq" class="bg-brand-mist py-20 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white text-brand-ocean font-bold text-xs uppercase tracking-widest shadow-sm border border-brand-sky/20 mb-4">
+          Sacate todas las dudas
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep">
+          Preguntas <span class="font-script text-brand-sky text-5xl font-bold">Frecuentes</span>
+        </h2>
+      </div>
+
+      <div class="space-y-3.5 reveal" id="faqList">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sky/15 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-brand-deep text-base sm:text-lg hover:bg-brand-mist/40 transition-colors" aria-expanded="false">
+            <span>¿Qué tengo que llevar?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-brand-ocean transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Ropa cómoda para actividades al aire libre, abrigo para la noche, elementos de higiene personal, botella de agua y muchas ganas de compartir. Una vez confirmada tu inscripción, te enviaremos por WhatsApp y mail la lista detallada con todo lo necesario.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sky/15 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-brand-deep text-base sm:text-lg hover:bg-brand-mist/40 transition-colors" aria-expanded="false">
+            <span>¿Hace falta ir a un colegio de JUREC?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-brand-ocean transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              No es excluyente. La Pascua Joven está pensada para estudiantes de 5to y 6to año de colegios de JUREC y también está abierta a jóvenes invitados de otras escuelas o parroquias que quieran sumarse a la experiencia.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sky/15 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-brand-deep text-base sm:text-lg hover:bg-brand-mist/40 transition-colors" aria-expanded="false">
+            <span>¿Puedo ir solo sin conocer a nadie?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-brand-ocean transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              ¡Sí, totalmente! La mayoría llega con un poco de nervios o sin grupo armado, y desde la primera hora las dinámicas están pensadas para romper el hielo, armar equipos mezclados e integrarse de manera súper natural.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sky/15 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-brand-deep text-base sm:text-lg hover:bg-brand-mist/40 transition-colors" aria-expanded="false">
+            <span>¿Incluye comidas y alojamiento?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-brand-ocean transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              La organización contempla las comidas y los espacios del encuentro en la <strong>Parroquia San Antonio de Padua</strong>. El valor final de la inscripción y toda la logística detallada se confirman a los preinscriptos antes de cerrar el cupo.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-brand-sky/15 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-brand-deep text-base sm:text-lg hover:bg-brand-mist/40 transition-colors" aria-expanded="false">
+            <span>¿Cómo confirmo mi lugar después de preinscribirme?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-brand-ocean transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner px-5 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Completando el formulario interactivo de abajo ya quedás registrado en la lista de preinscriptos 2027. Luego el equipo de JUREC se va a contactar con vos por WhatsApp y correo electrónico con los pasos finales y la ficha de autorización.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SECCIÓN FINAL: FORMULARIO ESTILO TYPEFORM + GOOGLE SHEETS
+       ======================================================================== -->
+  <section id="inscripcion" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="mesh-brand-soft noise-overlay rounded-[2rem] shadow-2xl shadow-brand-deep/25 overflow-hidden text-white relative">
+        <!-- Canvas para confetti de confirmación -->
+        <canvas id="confettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20 hidden"></canvas>
+
+        <!-- Barra de progreso superior -->
+        <div class="w-full h-1.5 bg-white/15">
+          <div id="tfProgress" class="h-full bg-brand-aqua transition-all duration-500 ease-out" style="width: 16.66%;"></div>
+        </div>
+
+        <div class="p-6 sm:p-10 md:p-12">
+          <!-- Encabezado del Typeform -->
+          <div id="tfHeader" class="flex items-center justify-between gap-4 mb-8">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-ocean font-extrabold text-[11px] uppercase tracking-wider">
+                Preinscripción 2027
+              </span>
+              <p class="text-xs sm:text-sm text-brand-aqua mt-1.5 font-medium">19, 20 y 21 de Marzo · Parroquia San Antonio de Padua</p>
+            </div>
+            <span id="tfStepCounter" class="text-sm font-bold bg-white/15 px-3.5 py-1.5 rounded-full border border-white/20 shrink-0">
+              1 / 6
+            </span>
+          </div>
+
+          <!-- Formulario Paso a Paso -->
+          <form id="typeformForm" novalidate>
+            <!-- Honeypot anti-bot (invisible para humanos) -->
+            <input type="text" id="tfWebsite" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="hidden" />
+            <!-- PASO 1: Nombre y Apellido -->
+            <div class="tf-step active" data-step="1">
+              <label for="tfNombre" class="block text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                ¡Hola! ¿Cómo te llamás? <span class="text-brand-aqua">*</span>
+              </label>
+              <p class="text-white/80 text-sm sm:text-base mb-6">Escribí tu nombre y apellido completo.</p>
+              <input
+                id="tfNombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Ej: Sofía Martínez"
+                class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3.5 text-lg sm:text-xl text-white placeholder-white/50 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <!-- PASO 2: Edad y Año Escolar -->
+            <div class="tf-step" data-step="2">
+              <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                ¿Qué edad tenés y qué año cursás en 2027? <span class="text-brand-aqua">*</span>
+              </h3>
+              <p class="text-white/80 text-sm sm:text-base mb-6">Pascua Joven está dirigida a estudiantes de 5to y 6to año.</p>
+
+              <div class="mb-6">
+                <label for="tfEdad" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-2">Tu edad</label>
+                <input
+                  id="tfEdad"
+                  name="edad"
+                  type="number"
+                  min="14"
+                  max="20"
+                  required
+                  placeholder="Ej: 16"
+                  class="w-36 bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-xl text-white placeholder-white/50 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-2.5">Año escolar</span>
+                <div class="flex flex-wrap gap-3">
+                  <button type="button" data-group="anio" data-value="5to Año" class="tf-pill-option px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border-2 border-white/30 font-bold text-base transition-all">
+                    5to Año
+                  </button>
+                  <button type="button" data-group="anio" data-value="6to Año" class="tf-pill-option px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border-2 border-white/30 font-bold text-base transition-all">
+                    6to Año
+                  </button>
+                </div>
+                <input type="hidden" id="tfAnio" name="anio" required />
+              </div>
+            </div>
+
+            <!-- PASO 3: Colegio o Parroquia -->
+            <div class="tf-step" data-step="3">
+              <label for="tfColegio" class="block text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                ¿De qué colegio o parroquia venís? <span class="text-brand-aqua">*</span>
+              </label>
+              <p class="text-white/80 text-sm sm:text-base mb-6">Si venís invitado por un amigo, podés poner tu escuela igualmente.</p>
+              <input
+                id="tfColegio"
+                name="colegio"
+                type="text"
+                required
+                placeholder="Ej: Instituto San Antonio / Parroquia..."
+                class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3.5 text-lg sm:text-xl text-white placeholder-white/50 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <!-- PASO 4: WhatsApp y Email -->
+            <div class="tf-step" data-step="4">
+              <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                ¿Dónde te escribimos? <span class="text-brand-aqua">*</span>
+              </h3>
+              <p class="text-white/80 text-sm sm:text-base mb-6">Para avisarte novedades y enviarte la confirmación.</p>
+              <div class="space-y-5">
+                <div>
+                  <label for="tfWhatsapp" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-1.5">WhatsApp</label>
+                  <input
+                    id="tfWhatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    required
+                    value="+54 9 223 "
+                    placeholder="+54 9 223 555-1234"
+                    class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-lg text-white placeholder-white/50 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="tfEmail" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-1.5">Correo electrónico</label>
+                  <input
+                    id="tfEmail"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="tucorreo@ejemplo.com"
+                    class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-lg text-white placeholder-white/50 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 5: Contacto de un Adulto Responsable -->
+            <div class="tf-step" data-step="5">
+              <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                Contacto de un adulto responsable <span class="text-brand-aqua">*</span>
+              </h3>
+              <p class="text-white/80 text-sm sm:text-base mb-6">Para tranquilidad de tu familia y envío de autorización oficial de JUREC.</p>
+              <div class="space-y-5">
+                <div>
+                  <label for="tfAdultoNombre" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-1.5">Nombre de mamá, papá o tutor</label>
+                  <input
+                    id="tfAdultoNombre"
+                    name="adultoNombre"
+                    type="text"
+                    required
+                    placeholder="Ej: Laura Gómez"
+                    class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-lg text-white placeholder-white/50 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="tfAdultoTel" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-1.5">Teléfono de contacto</label>
+                  <input
+                    id="tfAdultoTel"
+                    name="adultoTel"
+                    type="tel"
+                    required
+                    value="+54 9 223 "
+                    placeholder="+54 9 223 555-5678"
+                    class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-lg text-white placeholder-white/50 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 6: Primera vez + Alergias/Dieta -->
+            <div class="tf-step" data-step="6">
+              <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                ¡Último paso! ¿Es tu primera vez en Pascua Joven? <span class="text-brand-aqua">*</span>
+              </h3>
+              <p class="text-white/80 text-sm sm:text-base mb-5">Elegí una opción y contanos si tenés alguna dieta o alergia alimentaria.</p>
+
+              <div class="flex flex-wrap gap-3 mb-6">
+                <button type="button" data-group="primeraVez" data-value="Sí, mi primera vez" class="tf-pill-option px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 border-2 border-white/30 font-bold text-sm sm:text-base transition-all">
+                  ¡Sí, mi primera vez!
+                </button>
+                <button type="button" data-group="primeraVez" data-value="Ya participé antes" class="tf-pill-option px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 border-2 border-white/30 font-bold text-sm sm:text-base transition-all">
+                  Ya participé antes
+                </button>
+              </div>
+              <input type="hidden" id="tfPrimeraVez" name="primeraVez" required />
+
+              <div>
+                <label for="tfDieta" class="block text-xs uppercase tracking-wider text-brand-aqua font-bold mb-1.5">Alergias o dieta especial (opcional)</label>
+                <input
+                  id="tfDieta"
+                  name="dieta"
+                  type="text"
+                  placeholder="Ej: Celíaco, vegetariano, ninguna..."
+                  class="w-full bg-white/10 border-b-2 border-white/40 focus:border-brand-aqua rounded-t-xl px-4 py-3 text-base text-white placeholder-white/50 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Mensaje de error inline (sin alert) -->
+            <p id="tfError" class="hidden mt-4 text-sm font-semibold text-amber-200 bg-brand-deep/60 border border-amber-300/40 rounded-xl px-4 py-2.5"></p>
+
+            <!-- Botonera de navegación del Typeform -->
+            <div id="tfControls" class="mt-8 flex items-center justify-between gap-4">
+              <button id="tfPrevBtn" type="button" class="invisible px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors">
+                ← Atrás
+              </button>
+
+              <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-xs text-white/65">Presioná <strong>Enter ↵</strong></span>
+                <button id="tfNextBtn" type="button" class="bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold px-7 py-3.5 rounded-full shadow-lg transition-all">
+                  Siguiente →
+                </button>
+                <button id="tfSubmitBtn" type="submit" class="hidden bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold px-8 py-3.5 rounded-full shadow-lg transition-all">
+                  Enviar preinscripción ✓
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Pantalla de Confirmación Festiva -->
+          <div id="tfSuccess" class="hidden text-center py-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white text-brand-ocean flex items-center justify-center shadow-xl">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h3 class="font-script text-5xl sm:text-6xl font-bold text-white mb-1">¡Ya estás preinscripto!</h3>
+            <p id="tfSuccessStatus" class="text-brand-aqua text-sm sm:text-base font-medium mb-6">
+              Guardamos tus datos. Muy pronto el equipo de JUREC te contactará por WhatsApp.
+            </p>
+
+            <!-- Resumen de datos -->
+            <div id="tfSummary" class="text-left bg-brand-deep/45 border border-white/20 rounded-2xl p-5 mb-6 text-sm space-y-1.5 max-w-md mx-auto"></div>
+
+            <!-- Botones de acción post-envío -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white text-brand-ocean hover:bg-brand-aqua hover:text-brand-deep font-extrabold px-6 py-3.5 rounded-full shadow-lg transition-all inline-flex items-center justify-center gap-2">
+                <span>Invitar amigos por WhatsApp</span>
+              </a>
+              <button id="exportCsvBtn" type="button" class="w-full sm:w-auto bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-6 py-3.5 rounded-full transition-all text-sm">
+                Descargar CSV de prueba
+              </button>
+            </div>
+            <button id="resetFormBtn" type="button" class="mt-5 text-xs text-white/75 hover:text-white underline">
+              Cargar otra preinscripción
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. FOOTER INSTITUCIONAL (PASCUA JOVEN + JUREC)
+       ======================================================================== -->
+  <footer class="bg-brand-deep text-white py-14 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Logo Oficial Pascua Joven -->
+      <div class="flex items-center">
+        <img
+          src="assets/brand/logo-vertical-blanco-web.png"
+          alt="Pascua Joven Mar del Plata"
+          class="h-20 w-auto logo-drop-shadow"
+        />
+      </div>
+
+      <!-- Insignia JUREC -->
+      <div class="text-center md:text-left">
+        <div class="inline-flex items-center gap-2.5 bg-white/10 px-4 py-2 rounded-2xl border border-white/15">
+          <svg class="w-5 h-5 text-brand-aqua" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-5-13h10" />
+          </svg>
+          <div class="text-left leading-tight">
+            <span class="block font-extrabold tracking-wider text-sm">JUREC</span>
+            <span class="block text-[10px] text-white/75">Junta Regional de Educación Católica · Diócesis de Mar del Plata</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacto y Sede -->
+      <div class="text-center md:text-right text-sm text-white/80 space-y-1.5">
+        <p class="font-semibold text-white">Parroquia San Antonio de Padua, Mar del Plata</p>
+        <p>
+          <a href="https://instagram.com/pascuajovenmdq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-aqua hover:text-white font-bold transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            @pascuajovenmdq
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL REPRODUCTOR DE TESTIMONIOS VERTICALES (9:16)
+       ======================================================================== -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-deep/90 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-label="Reproductor de testimonio">
+    <div class="relative w-full max-w-[360px] aspect-[9/16] rounded-3xl overflow-hidden bg-black shadow-2xl border border-white/20">
+      <!-- Encabezado flotante con autor y botón cerrar -->
+      <div class="absolute top-0 inset-x-0 z-30 flex items-center justify-between p-4 bg-gradient-to-b from-black/70 via-black/30 to-transparent pointer-events-none">
+        <span id="reelModalAuthor" class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold tracking-wide"></span>
+        <button type="button" onclick="closeReelModal()" class="pointer-events-auto w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors" aria-label="Cerrar video">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Reproductor de video real -->
+      <video
+        id="reelModalVideo"
+        class="w-full h-full object-cover"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX DE GALERÍA
+       ======================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Visor de galería">
+    <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors" aria-label="Cerrar galería">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+
+    <button type="button" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-6 z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors" aria-label="Foto anterior">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+    </button>
+
+    <figure class="max-w-4xl max-h-[85vh] flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[76vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+      <figcaption id="lightboxCaption" class="text-white/85 text-sm mt-3 text-center font-medium"></figcaption>
+    </figure>
+
+    <button type="button" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors" aria-label="Foto siguiente">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTEGRADO
+       ======================================================================== -->
+  <script>
+    // Evitar que el navegador restaure un scroll anterior o salte al final al iniciar
+    if ('scrollRestoration' in history && !window.location.hash) {
+      history.scrollRestoration = 'manual';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* ========================================================================
+       CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT WEBHOOK)
+       Pegá acá la URL de tu Web App de Google Apps Script para guardar en vivo.
+       Mientras quede 'DEMO_MODE', guarda en localStorage y permite exportar CSV.
+       ======================================================================== */
+    const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzz3JmxkMD7Hp23Rt31V40a__JkB6-eVHhKOgVo3Kv5F1yGAVukKer_h-47U0ggrA_R/exec';
+
+    /* ========================================================================
+       1. NAVBAR GLASSMORPHISM & MENÚ MOBILE
+       ======================================================================== */
+    const navbar = document.getElementById('navbar');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-[#0F3B6C]/85', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+        navbar.classList.remove('py-4');
+      } else {
+        navbar.classList.remove('bg-[#0F3B6C]/85', 'backdrop-blur-lg', 'shadow-lg', 'py-3');
+        navbar.classList.add('py-4');
+      }
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    /* ========================================================================
+       2. CUENTA REGRESIVA HACIA EL 19 DE MARZO DE 2027 (09:00 ART)
+       ======================================================================== */
+    const targetDate = new Date('2027-03-19T09:00:00-03:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ========================================================================
+       3. ANIMACIONES SUAVES AL SCROLLEAR (INTERSECTION OBSERVER)
+       ======================================================================== */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* ========================================================================
+       4. CARRUSEL Y MODAL DE TESTIMONIOS VERTICALES REALES (9:16)
+       ======================================================================== */
+    const reelsData = [
+      {
+        name: 'Agus',
+        label: 'Agus · Testimonio',
+        duration: '1:01',
+        poster: 'assets/videos-testimonios/posters/agus.jpg',
+        video: 'assets/videos-testimonios/Agus - Pascua Joven.mp4'
+      },
+      {
+        name: 'Fátima',
+        label: 'Fátima · Testimonio',
+        duration: '0:35',
+        poster: 'assets/videos-testimonios/posters/fatima.jpg',
+        video: 'assets/videos-testimonios/Fátima - Pascua Joven.mp4'
+      },
+      {
+        name: 'Iara',
+        label: 'Iara · Testimonio',
+        duration: '0:24',
+        poster: 'assets/videos-testimonios/posters/iara.jpg',
+        video: 'assets/videos-testimonios/Iara - Pascua Joven.mp4'
+      },
+      {
+        name: 'Isabella',
+        label: 'Isabella · Testimonio',
+        duration: '0:28',
+        poster: 'assets/videos-testimonios/posters/isabella.jpg',
+        video: 'assets/videos-testimonios/Isabella - Pascua Joven.mp4'
+      },
+      {
+        name: 'Majo',
+        label: 'Majo · Testimonio',
+        duration: '0:30',
+        poster: 'assets/videos-testimonios/posters/majo.jpg',
+        video: 'assets/videos-testimonios/Majo - Pascua Joven.mp4'
+      },
+      {
+        name: 'Mateo',
+        label: 'Mateo · Testimonio',
+        duration: '0:45',
+        poster: 'assets/videos-testimonios/posters/mateo.jpg',
+        video: 'assets/videos-testimonios/Mateo - Pascua Joven.mp4'
+      },
+      {
+        name: 'Rafa',
+        label: 'Rafa · Testimonio',
+        duration: '0:46',
+        poster: 'assets/videos-testimonios/posters/rafa.jpg',
+        video: 'assets/videos-testimonios/Rafa - Pascua Joven.mp4'
+      }
+    ];
+
+    const reelsTrack = document.getElementById('reelsTrack');
+    reelsTrack.innerHTML = reelsData
+      .map((item, idx) => `
+        <button
+          type="button"
+          onclick="openReelModal(${idx})"
+          class="reel-card group relative shrink-0 w-[245px] sm:w-[270px] aspect-[9/16] rounded-3xl overflow-hidden snap-center text-left shadow-2xl shadow-brand-deep/40 border border-white/20 focus:outline-none focus:ring-4 focus:ring-brand-aqua/60"
+        >
+          <img
+            src="${item.poster}"
+            loading="lazy"
+            decoding="async"
+            onerror="this.onerror=null;this.src='https://placehold.co/540x960/1C6BA0/FFFFFF?text=${encodeURIComponent(item.name)}';"
+            alt="Testimonio en video de ${item.name}"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F3B6C] via-[#0F3B6C]/25 to-transparent"></div>
+          <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] font-bold text-white/95 tabular-nums">
+            ${item.duration}
+          </span>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="w-16 h-16 rounded-full bg-white/90 text-brand-ocean flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110">
+              <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold tracking-wide mb-1.5">Pascua Joven MdP</span>
+            <p class="font-script text-3xl text-white font-bold leading-none brand-shadow">${item.name}</p>
+          </div>
+        </button>
+      `)
+      .join('');
+
+    document.getElementById('reelPrev').addEventListener('click', () => {
+      reelsTrack.scrollBy({ left: -290, behavior: 'smooth' });
+    });
+    document.getElementById('reelNext').addEventListener('click', () => {
+      reelsTrack.scrollBy({ left: 290, behavior: 'smooth' });
+    });
+
+    const reelModal = document.getElementById('reelModal');
+    const reelModalVideo = document.getElementById('reelModalVideo');
+    const reelModalAuthor = document.getElementById('reelModalAuthor');
+
+    function openReelModal(index) {
+      const item = reelsData[index];
+      reelModalAuthor.textContent = item.label;
+      reelModalVideo.poster = item.poster;
+      reelModalVideo.src = encodeURI(item.video);
+
+      reelModal.classList.remove('hidden');
+      reelModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      reelModalVideo.play().catch(() => {});
+    }
+
+    function closeReelModal() {
+      reelModalVideo.pause();
+      reelModalVideo.removeAttribute('src');
+      reelModalVideo.load();
+      reelModal.classList.add('hidden');
+      reelModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    reelModal.addEventListener('click', (e) => {
+      if (e.target === reelModal) closeReelModal();
+    });
+
+    /* ========================================================================
+       5. BIBLIOTECA DE IMÁGENES (30 FOTOS REALES) + LIGHTBOX
+       ======================================================================== */
+    const galleryPhotos = [
+      // Destacadas (primeras 10 visibles por defecto en grilla Bento)
+      { src: 'assets/fotos/galeria/pdes0105.jpg', caption: 'Risas y charlas en ronda al aire libre', span: 'col-span-2 row-span-2' },
+      { src: 'assets/fotos/galeria/pdes0062.jpg', caption: 'Amistad y mate compartido entre amigos', span: 'col-span-2 row-span-1', pos: 'object-[50%_22%]' },
+      { src: 'assets/fotos/galeria/pdes0056.jpg', caption: 'Abrazos, mate y sonrisas del encuentro', span: 'col-span-1 row-span-1', pos: 'object-[50%_22%]' },
+      { src: 'assets/fotos/galeria/pdes0295.jpg', caption: 'Fogón nocturno en comunidad', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0335.jpg', caption: 'Caminando juntos con ramos en procesión', span: 'col-span-2 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0416.jpg', caption: 'Equipo de animadores de Pascua Joven', span: 'col-span-2 row-span-1', pos: 'object-[50%_20%]' },
+      { src: 'assets/fotos/galeria/pdes0014.jpg', caption: 'Ronda de reflexión y escucha bajo los árboles', span: 'col-span-2 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0065.jpg', caption: 'Vínculos y amistades que quedan para siempre', span: 'col-span-1 row-span-1', pos: 'object-[50%_22%]' },
+      { src: 'assets/fotos/galeria/pdes0349.jpg', caption: 'Acompañamiento cercano y alegría compartida', span: 'col-span-1 row-span-1', pos: 'object-[50%_25%]' },
+      { src: 'assets/fotos/galeria/pdes0210.jpg', caption: 'Momento de oración y compartir en grupo', span: 'col-span-2 row-span-1', pos: 'object-[50%_28%]' },
+
+      // Resto de la biblioteca (20 fotos adicionales)
+      { src: 'assets/fotos/galeria/pdes0002.jpg', caption: 'El pan compartido en la mesa comunitaria', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0040.jpg', caption: 'Espacio de trabajo y diálogo en equipo', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0042.jpg', caption: 'Tarde de mate, apuntes y reflexión', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0080.jpg', caption: 'Dinámicas grupales en el parque', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0140.jpg', caption: 'Momento personal de silencio y escritura', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0143.jpg', caption: 'Pausa para encontrarse con Jesús al aire libre', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0160.jpg', caption: 'El parque y los espacios verdes del encuentro', span: 'col-span-2 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0248.jpg', caption: 'Oración con cruces y guitarra en comunidad', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0252.jpg', caption: 'Signos de fe compartidos en ronda', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0309.jpg', caption: 'Unos buenos mates en medio de la jornada', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0318.jpg', caption: 'Celebración y acompañamiento sacerdotal', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0333.jpg', caption: 'Ramo de olivo, signo de esperanza y Pascua', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0353.jpg', caption: 'Charlas distendidas con la Palabra en mano', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0367.jpg', caption: 'Lectura compartida del Evangelio en grupo', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes0381.jpg', caption: 'Escucha atenta en los grupos de reflexión', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes9828.jpg', caption: 'Guitarreada y cantos al atardecer', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes9855.jpg', caption: 'Servicio con alegría en la cocina', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes9858.jpg', caption: 'La cruz y la Biblia en el altar del encuentro', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes9902.jpg', caption: 'Amasando el pan juntos en comunidad', span: 'col-span-1 row-span-1' },
+      { src: 'assets/fotos/galeria/pdes9948.jpg', caption: 'Manos a la obra preparando el pan compartido', span: 'col-span-1 row-span-1' }
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const galleryToggleBtn = document.getElementById('galleryToggleBtn');
+    const galleryToggleLabel = document.getElementById('galleryToggleLabel');
+    const galleryToggleIcon = document.getElementById('galleryToggleIcon');
+    const INITIAL_GALLERY_COUNT = 10;
+    let galleryExpanded = false;
+
+    function renderGalleryGrid() {
+      const visibleCount = galleryExpanded ? galleryPhotos.length : INITIAL_GALLERY_COUNT;
+      galleryGrid.innerHTML = galleryPhotos
+        .slice(0, visibleCount)
+        .map((photo, idx) => `
+          <button
+            type="button"
+            onclick="openLightbox(${idx})"
+            class="group relative ${photo.span} rounded-3xl overflow-hidden bg-brand-mist focus:outline-none focus:ring-4 focus:ring-brand-sky/40"
+          >
+            <img
+              src="${photo.src}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/0F3B6C/FFFFFF?text=Pascua+Joven';"
+              alt="${photo.caption}"
+              class="w-full h-full object-cover ${photo.pos || 'object-center'} transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3.5 sm:p-4">
+              <span class="text-white text-xs font-bold bg-brand-deep/75 backdrop-blur-md px-3 py-1.5 rounded-full text-left leading-snug">${photo.caption}</span>
+            </div>
+          </button>
+        `)
+        .join('');
+
+      galleryToggleLabel.textContent = galleryExpanded
+        ? 'Mostrar menos fotos'
+        : `Ver toda la biblioteca (${galleryPhotos.length} fotos)`;
+      galleryToggleIcon.classList.toggle('rotate-180', galleryExpanded);
+    }
+
+    galleryToggleBtn.addEventListener('click', () => {
+      galleryExpanded = !galleryExpanded;
+      renderGalleryGrid();
+    });
+
+    renderGalleryGrid();
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let currentPhotoIdx = 0;
+
+    function openLightbox(idx) {
+      currentPhotoIdx = idx;
+      renderLightbox();
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightbox() {
+      const photo = galleryPhotos[currentPhotoIdx];
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.caption;
+      lightboxCaption.textContent = `${photo.caption} (${currentPhotoIdx + 1}/${galleryPhotos.length})`;
+    }
+
+    function navigateLightbox(dir) {
+      currentPhotoIdx = (currentPhotoIdx + dir + galleryPhotos.length) % galleryPhotos.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+        if (!reelModal.classList.contains('hidden')) closeReelModal();
+      }
+      if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+
+    /* ========================================================================
+       6. ACORDEÓN FAQ
+       ======================================================================== */
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    /* ========================================================================
+       7. FORMULARIO TIPO TYPEFORM + INTEGRACIÓN GOOGLE SHEETS + CONFETTI
+       ======================================================================== */
+    const totalSteps = 6;
+    let currentStep = 1;
+
+    const tfForm = document.getElementById('typeformForm');
+    const tfSteps = document.querySelectorAll('.tf-step');
+    const tfProgress = document.getElementById('tfProgress');
+    const tfStepCounter = document.getElementById('tfStepCounter');
+    const tfPrevBtn = document.getElementById('tfPrevBtn');
+    const tfNextBtn = document.getElementById('tfNextBtn');
+    const tfSubmitBtn = document.getElementById('tfSubmitBtn');
+    const tfError = document.getElementById('tfError');
+    const tfHeader = document.getElementById('tfHeader');
+    const tfSuccess = document.getElementById('tfSuccess');
+
+    // Selección de botones tipo píldora (Año escolar y Primera vez)
+    document.querySelectorAll('.tf-pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+
+        document.querySelectorAll(`.tf-pill-option[data-group="${group}"]`).forEach((b) => {
+          b.classList.remove('bg-white', 'text-brand-ocean', 'border-white');
+          b.classList.add('bg-white/15', 'text-white', 'border-white/30');
+        });
+
+        btn.classList.remove('bg-white/15', 'text-white', 'border-white/30');
+        btn.classList.add('bg-white', 'text-brand-ocean', 'border-white');
+
+        if (group === 'anio') document.getElementById('tfAnio').value = value;
+        if (group === 'primeraVez') document.getElementById('tfPrimeraVez').value = value;
+        hideTfError();
+      });
+    });
+
+    function showTfError(msg) {
+      tfError.textContent = msg;
+      tfError.classList.remove('hidden');
+    }
+
+    function hideTfError() {
+      tfError.classList.add('hidden');
+    }
+
+    function validateStep(step) {
+      hideTfError();
+      const activeStepEl = document.querySelector(`.tf-step[data-step="${step}"]`);
+      const requiredInputs = activeStepEl.querySelectorAll('[required]');
+
+      for (const input of requiredInputs) {
+        const val = input.value.trim();
+        if (!val || val === '+54 9 223') {
+          showTfError('Por favor completá todos los campos obligatorios antes de continuar.');
+          if (input.type !== 'hidden') input.focus();
+          return false;
+        }
+        if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          showTfError('Ingresá un correo electrónico válido.');
+          input.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function updateStepUI() {
+      tfSteps.forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.step) === currentStep);
+      });
+
+      tfProgress.style.width = `${(currentStep / totalSteps) * 100}%`;
+      tfStepCounter.textContent = `${currentStep} / ${totalSteps}`;
+      tfPrevBtn.classList.toggle('invisible', currentStep === 1);
+      tfNextBtn.classList.toggle('hidden', currentStep === totalSteps);
+      tfSubmitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+
+      // Enfocar el primer input visible
+      const activeInput = document.querySelector(`.tf-step[data-step="${currentStep}"] input:not([type="hidden"])`);
+      if (activeInput) setTimeout(() => activeInput.focus(), 120);
+    }
+
+    tfNextBtn.addEventListener('click', () => {
+      if (validateStep(currentStep) && currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      }
+    });
+
+    tfPrevBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        hideTfError();
+        currentStep--;
+        updateStepUI();
+      }
+    });
+
+    // Permitir avanzar con tecla Enter
+    tfForm.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+        e.preventDefault();
+        if (currentStep < totalSteps) {
+          tfNextBtn.click();
+        } else {
+          tfForm.requestSubmit();
+        }
+      }
+    });
+
+    // Envío del formulario (Google Sheets Webhook o modo demo localStorage)
+    tfForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateStep(currentStep)) return;
+
+      // Bloquear bots que completen el campo honeypot oculto
+      const honeypot = document.getElementById('tfWebsite');
+      if (honeypot && honeypot.value.trim() !== '') return;
+
+      const payload = {
+        fechaRegistro: new Date().toLocaleString('es-AR'),
+        nombre: document.getElementById('tfNombre').value.trim(),
+        edad: document.getElementById('tfEdad').value.trim(),
+        anio: document.getElementById('tfAnio').value.trim(),
+        colegio: document.getElementById('tfColegio').value.trim(),
+        whatsapp: document.getElementById('tfWhatsapp').value.trim(),
+        email: document.getElementById('tfEmail').value.trim(),
+        adultoNombre: document.getElementById('tfAdultoNombre').value.trim(),
+        adultoTel: document.getElementById('tfAdultoTel').value.trim(),
+        primeraVez: document.getElementById('tfPrimeraVez').value.trim(),
+        dieta: document.getElementById('tfDieta').value.trim() || 'Ninguna'
+      };
+
+      tfSubmitBtn.disabled = true;
+      tfSubmitBtn.textContent = 'Enviando...';
+
+      let sentToSheets = false;
+
+      if (GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL !== 'DEMO_MODE') {
+        try {
+          await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          sentToSheets = true;
+        } catch (err) {
+          console.error('Error enviando a Google Sheets:', err);
+        }
+      }
+
+      // Guardar en localStorage solo en modo demo (evita dejar datos personales en PCs compartidas)
+      if (!sentToSheets) {
+        try {
+          const stored = JSON.parse(localStorage.getItem('pj_mdp_2027_inscripciones') || '[]');
+          stored.push(payload);
+          localStorage.setItem('pj_mdp_2027_inscripciones', JSON.stringify(stored));
+        } catch (err) {
+          console.warn('No se pudo guardar en localStorage:', err);
+        }
+      }
+
+      // Mostrar pantalla de confirmación
+      tfForm.classList.add('hidden');
+      tfHeader.classList.add('hidden');
+      tfSuccess.classList.remove('hidden');
+
+      document.getElementById('exportCsvBtn').classList.toggle('hidden', sentToSheets);
+
+      document.getElementById('tfSuccessStatus').textContent = sentToSheets
+        ? 'Tu preinscripción fue registrada en nuestra planilla. Muy pronto el equipo de JUREC se pondrá en contacto.'
+        : 'Modo demo activo: guardamos tu preinscripción localmente para que puedas probar y exportar el CSV.';
+
+      document.getElementById('tfSummary').innerHTML = `
+        <p><strong class="text-brand-aqua">Participante:</strong> ${escapeHtml(payload.nombre)} (${escapeHtml(payload.edad)} años · ${escapeHtml(payload.anio)})</p>
+        <p><strong class="text-brand-aqua">Colegio/Parroquia:</strong> ${escapeHtml(payload.colegio)}</p>
+        <p><strong class="text-brand-aqua">WhatsApp:</strong> ${escapeHtml(payload.whatsapp)}</p>
+        <p><strong class="text-brand-aqua">Adulto responsable:</strong> ${escapeHtml(payload.adultoNombre)} (${escapeHtml(payload.adultoTel)})</p>
+        <p><strong class="text-brand-aqua">Experiencia:</strong> ${escapeHtml(payload.primeraVez)}</p>
+      `;
+
+      const waText = encodeURIComponent(
+        `¡Me acabo de preinscribir a Pascua Joven Mar del Plata 2027 (19, 20 y 21 de Marzo en Parroquia San Antonio de Padua)! Sumate vos también 🙌🔥`
+      );
+      document.getElementById('waShareBtn').href = `https://wa.me/?text=${waText}`;
+
+      launchConfetti();
+    });
+
+    // Exportar CSV de preinscripciones guardadas
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const stored = JSON.parse(localStorage.getItem('pj_mdp_2027_inscripciones') || '[]');
+      if (!stored.length) return;
+
+      const headers = Object.keys(stored[0]);
+      const csvRows = [
+        headers.join(','),
+        ...stored.map((row) =>
+          headers.map((h) => `"${String(row[h] || '').replace(/"/g, '""')}"`).join(',')
+        )
+      ];
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'preinscripciones-pascua-joven-mdp-2027.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Reiniciar formulario para cargar otra inscripción
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      tfForm.reset();
+      document.getElementById('tfWhatsapp').value = '+54 9 223 ';
+      document.getElementById('tfAdultoTel').value = '+54 9 223 ';
+      document.getElementById('tfAnio').value = '';
+      document.getElementById('tfPrimeraVez').value = '';
+      document.querySelectorAll('.tf-pill-option').forEach((b) => {
+        b.classList.remove('bg-white', 'text-brand-ocean', 'border-white');
+        b.classList.add('bg-white/15', 'text-white', 'border-white/30');
+      });
+
+      currentStep = 1;
+      tfSubmitBtn.disabled = false;
+      tfSubmitBtn.textContent = 'Enviar preinscripción ✓';
+      tfSuccess.classList.add('hidden');
+      tfForm.classList.remove('hidden');
+      tfHeader.classList.remove('hidden');
+      updateStepUI();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ========================================================================
+       ANIMACIÓN DE CONFETTI EN CANVAS
+       ======================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.classList.remove('hidden');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const colors = ['#FFFFFF', '#9BE0F0', '#38A3D1', '#FDE047'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        r: Math.random() * 5 + 3,
+        dx: (Math.random() - 0.5) * 3,
+        dy: Math.random() * 3.5 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r * 1.4, p.r);
+          p.x += p.dx;
+          p.y += p.dy;
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add('hidden');
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>

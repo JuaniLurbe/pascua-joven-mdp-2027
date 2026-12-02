@@ -1,0 +1,7 @@
+# Originales en alta resolución (~260 MB) - la web usa las versiones optimizadas en assets/fotos/
+assets/fotos-originales/
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+.vercel
