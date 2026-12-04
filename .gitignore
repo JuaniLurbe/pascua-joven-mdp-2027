@@ -5,3 +5,6 @@ assets/fotos-originales/
 .DS_Store
 Thumbs.db
 .vercel
+
+# Generador de redes sociales (herramienta 100% local, no subir al repo/Vercel)
+generador-redes/
